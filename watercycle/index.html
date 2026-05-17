@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="./styles/styles.css">
+<title>Virtual Lab</title>
+
+<style>
+
+
+
+</style>
+</head>
+<body>
+
+
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <div class="logo">
+        🔬 
+    </div>
+
+    <div class="exp-name">
+      <b> How does RainFall occur ? </b>
+    </div>
+
+    <button class="procedure-btn" onclick="openPopup()">
+        Procedure
+    </button>
+
+</div>
+
+
+
+
+<!-- MAIN -->
+
+<div class="main-layout">
+
+
+
+    <!-- SIMULATION -->
+
+    <div class="simulation-box" id="simulation">
+
+       <svg viewBox="0 0 1000 600" >
+
+      <defs>
+        <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#87ceff"/>
+          <stop offset="100%" stop-color="#eaf8ff"/>
+        </linearGradient>
+
+        <linearGradient id="shoreBlend" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stop-color="#95d6a1" stop-opacity=".85"/>
+          <stop offset="100%" stop-color="#7fd8ff" stop-opacity=".55"/>
+        </linearGradient>
+<linearGradient id="water" x1="0" x2="0" y1="0" y2="1">
+    <stop offset="0%" stop-color="#62b6ff"/>
+    <stop offset="100%" stop-color="#0077cc"/>
+</linearGradient>
+
+<!-- River text box -->
+<g id="riverLabel">
+
+    <!-- Label Box -->
+    <rect x="720" y="500"
+          width="100"
+          height="40"
+          rx="10"
+          fill="white"
+          stroke="#0077cc"
+          stroke-width="2"/>
+
+    <!-- Label Text -->
+    <text x="770"
+          y="526"
+          font-family="Arial"
+          font-size="20"
+          font-weight="bold"
+          text-anchor="middle"
+          fill="#0077cc"
+          dominant-baseline="middle">
+        River
+    </text>
+
+</g>
+        
+
+        <linearGradient id="cloudShade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#dce8f2"/>
+        </linearGradient>
+
+        <radialGradient id="sunGradient">
+          <stop offset="0%" stop-color="#fff7b0"/>
+          <stop offset="100%" stop-color="#ffcc00"/>
+        </radialGradient>
+      </defs>
+
+      <rect width="1000" height="600" fill="url(#sky)"/>
+      <g id="precipitationLabel">
+
+    <!-- Label Box -->
+    <rect x="490" y="55"
+          width="150"
+          height="40"
+          rx="10"
+          fill="white"
+          stroke="#0077cc"
+          stroke-width="2"/>
+
+    <!-- Label Text -->
+    <text x="570"
+          y="75"
+          font-family="Arial"
+          font-size="20"
+          font-weight="bold"
+          text-anchor="middle"
+          fill="#0077cc"
+          dominant-baseline="middle">
+        Precipitation
+    </text>
+
+</g>
+<!-- Cloud movement arrow -->
+<g id="cloudMoveArrow" transform="rotate(180 495 120)" opacity="0">
+    <line x1="430" y1="120" x2="560" y2="120"
+          stroke="white"
+          stroke-width="4"/>
+
+    <polygon points="560,120 545,112 545,128"
+             fill="white"/>
+</g>
+      <circle id="sunCore" class="sunGlow" cx="870" cy="90" r="42" fill="url(#sunGradient)"/>
+      <circle id="sunAura" class="sunGlow" cx="870" cy="90" r="80" fill="#ffe77c" opacity=".18"/>
+      <circle class="sunGlow" cx="870" cy="90" r="70" fill="#ffe77c" opacity=".2"/>
+        <g><rect x="790" y="150" 
+          width="110" height="40" 
+          rx="8" ry="8"
+          fill="white"
+
+          stroke-width="2"/>
+
+    <!-- Text -->
+    <text  x="845" y="170"
+          font-size="20"
+          font-weight="bold"
+          fill="black"
+          text-anchor="middle">
+        Sun
+    </text>
+</g>
+
+      <defs>
+        <linearGradient id="mountainRock" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#a7df63"/>
+          <stop offset="45%" stop-color="#79c24b"/>
+          <stop offset="100%" stop-color="#4e9837"/>
+        </linearGradient>
+        <linearGradient id="grassTexture" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#9cdd53"/>
+          <stop offset="100%" stop-color="#5bb53f"/>
+        </linearGradient>
+      </defs>
+
+      <path d="M40 430 C90 300 150 210 210 165 C255 135 300 145 345 195 C390 245 420 310 450 365 C480 415 520 425 575 395 C625 368 670 350 720 345 C790 338 890 350 1000 382 L1000 600 L0 600 L0 520 Z" fill="#7b4d29"/>
+
+
+
+
+
+      <path d="M40 438 
+         C95 355 160 295 220 265 
+         C265 238 312 248 360 288 
+         C408 328 438 372 468 412 
+         C500 452 538 460 590 430 
+         C645 400 700 382 760 378 
+         C845 372 925 390 1000 416 
+         L1000 465 
+         C910 455 830 450 760 452 
+         C680 455 625 470 575 492 
+         C515 520 455 515 405 475 
+         C360 438 320 395 270 378 
+         C215 360 150 375 40 430 Z" 
+      fill="url(#grassTexture)"/>
+
+      <path d="M0 600 
+         L0 480 
+         C25 445 45 410 70 380 
+         C95 345 120 320 145 300 
+         C165 285 185 275 210 270 
+         C240 268 270 278 295 300 
+         C325 325 350 360 372 405 
+         C395 450 415 500 430 540 
+         L440 600 Z" 
+      fill="url(#mountainRock)"/>
+                 <g>
+    <!-- Box -->
+    <rect x="50" y="395" 
+          width="110" height="40" 
+          rx="12" ry="8"
+          fill="white"
+          stroke="black"
+          stroke-width="2"/>
+
+    <!-- Text -->
+    <text x="100" y="421"
+          font-size="20"
+          font-weight="bold"
+          fill="black"
+          text-anchor="middle">
+        Land
+    </text>
+</g>
+     
+      <path d="M400 470 C480 430 550 385 630 355 C720 320 825 318 1000 350 L1000 600 L400 600 Z" fill="url(#water)"/>
+     <g>
+    <!-- Box -->
+    <rect x="550" y="395" 
+          width="110" height="40" 
+          rx="12" ry="8"
+          fill="white"
+          stroke="black"
+          stroke-width="2"/>
+
+    <!-- Text -->
+    <text x="600" y="421"
+          font-size="20"
+          font-weight="bold"
+          fill="black"
+          text-anchor="middle">
+        River
+    </text>
+</g>
+      
+      <path d="M385 448 C470 415 555 378 640 352 C745 322 855 325 1000 355" fill="none" stroke="#ffffff" stroke-width="3" opacity=".28" stroke-linecap="round"/>
+
+      <path d="M420 485 C520 455 640 420 760 400 C860 385 940 385 1000 395" fill="none" stroke="#8fe7ff" stroke-width="2" opacity=".45" stroke-linecap="round"/>
+
+      <g id="trees" transform="translate(20,-80) scale(1.35)">
+        <rect x="140" y="395" width="8" height="28" fill="#7a4d22"/>
+        <polygon points="118,398 144,345 170,398" fill="#0f7f36"/>
+        <polygon points="124,385 144,332 164,385" fill="#22b74c"/>
+
+        <rect x="220" y="400" width="8" height="28" fill="#7a4d22"/>
+        <polygon points="198,402 224,350 250,402" fill="#0f7f36"/>
+        <polygon points="204,388 224,338 244,388" fill="#22b74c"/>
+      </g>
+
+     <g id="vapors" transform="translate(220,20)">
+    <g id="evporText">
+    <!-- Box -->
+    <rect x="610" y="395" 
+          width="160" height="40" 
+          rx="8" ry="8"
+          fill="white"
+          stroke="black"
+          stroke-width="2"/>
+
+    <!-- Text -->
+    <text x="690" y="421"
+          font-size="20"
+          font-weight="bold"
+          fill="black"
+          text-anchor="middle">
+        Water Vapor
+    </text>
+</g>
+    <!-- Vapor -->
+    <path class="vapor" d="M480 470 Q490 440 475 410"/>
+    <path class="vapor" d="M530 470 Q520 430 540 390"/>
+    <path class="vapor" d="M570 470 Q565 435 590 410"/>
+
+    <!-- Up arrows -->
+    <path d="M500 445 L500 415" 
+          stroke="white" 
+          stroke-width="3" 
+          fill="none"/>
+
+    <path d="M495 422 L500 415 L505 422" 
+          stroke="white" 
+          stroke-width="3" 
+          fill="none"/>
+
+
+    <path d="M550 435 L550 405" 
+          stroke="white" 
+          stroke-width="3" 
+          fill="none"/>
+
+    <path d="M545 412 L550 405 L555 412" 
+          stroke="white" 
+          stroke-width="3" 
+          fill="none"/>
+
+
+    <path d="M600 440 L600 410" 
+          stroke="white" 
+          stroke-width="3" 
+          fill="none"/>
+
+    <path d="M595 417 L600 410 L605 417" 
+          stroke="white" 
+          stroke-width="3" 
+          fill="none"/>
+
+</g>
+
+     
+
+      <g class="cloud " id="cloud1" transform="translate(-120,-40)" opacity="0">
+        <ellipse cx="320" fill="url(#cloudShade)" cy="150" rx="65" ry="35" fill="white"/>
+        <ellipse cx="370" fill="url(#cloudShade)" cy="150" rx="65" ry="35" fill="white"/>
+        <ellipse cx="345" fill="url(#cloudShade)" cy="125" rx="70" ry="40" fill="white"/>
+        <g>
+   
+
+             <!-- Box -->
+    <rect x="290" y="120" 
+          width="110" height="40" 
+          rx="8" ry="8"
+          fill="white"
+
+          stroke-width="2"/>
+
+    <!-- Text -->
+    <text  x="345" y="145"
+          font-size="20"
+          font-weight="bold"
+          fill="black"
+          text-anchor="middle">
+        Clouds
+    </text>
+</g>
+
+      <g id="rain">
+
+    <!-- Down arrows -->
+    <path class="drop" d="M300 155 L300 175 M293 168 L300 175 L307 168"
+          stroke="white"
+          stroke-width="3"
+          fill="none"/>
+
+    <path class="drop" d="M350 160 L350 180 M343 173 L350 180 L357 173"
+          stroke="white"
+          stroke-width="3"
+          fill="none"/>
+
+    <path class="drop" d="M400 155 L400 175 M393 168 L400 175 L407 168"
+          stroke="white"
+          stroke-width="3"
+          fill="none"/>
+
+
+    <!-- Rain droplets -->
+    <ellipse class="drop" cx="315" cy="175" rx="4" ry="8" fill="#2b9cff"/>
+    <ellipse class="drop" cx="325" cy="205" rx="4" ry="8" fill="#2b9cff"/>
+
+    <ellipse class="drop" cx="345" cy="180" rx="4" ry="8" fill="#2b9cff"/>
+    <ellipse class="drop" cx="365" cy="205" rx="4" ry="8" fill="#2b9cff"/>
+
+    <ellipse class="drop" cx="385" cy="175" rx="4" ry="8" fill="#2b9cff"/>
+    <ellipse class="drop" cx="395" cy="200" rx="4" ry="8" fill="#2b9cff"/>
+
+</g>
+      </g>
+
+<g id="evapoCloud" opacity="0">
+      <g class="cloud cloud2 " id="cloud2" opacity=".95" transform="translate(110,20)">
+        <ellipse cx="570" cy="200" rx="60" ry="32" fill="white"/>
+        <ellipse cx="620" cy="200" rx="60" ry="32" fill="white"/>
+        <ellipse cx="595" cy="175" rx="68" ry="38" fill="white"/>
+      </g>
+      <g id="condensationDroplet" z-index="100" display="none">
+        <ellipse class="drop" cx="700" cy="175" rx="4" ry="8" fill="#2b9cff"/>
+<ellipse class="drop" cx="675" cy="182" rx="4" ry="8" fill="#2b9cff"/>
+<ellipse class="drop" cx="725" cy="180" rx="4" ry="8" fill="#2b9cff"/>
+
+<ellipse class="drop" cx="650" cy="192" rx="4" ry="8" fill="#2b9cff"/>
+<ellipse class="drop" cx="685" cy="198" rx="4" ry="8" fill="#2b9cff"/>
+<ellipse class="drop" cx="715" cy="195" rx="4" ry="8" fill="#2b9cff"/>
+<ellipse class="drop" cx="745" cy="190" rx="4" ry="8" fill="#2b9cff"/>
+
+<ellipse class="drop" cx="635" cy="210" rx="4" ry="8" fill="#2b9cff"/>
+<ellipse class="drop" cx="665" cy="218" rx="4" ry="8" fill="#2b9cff"/>
+<ellipse class="drop" cx="700" cy="220" rx="4" ry="8" fill="#2b9cff"/>
+<ellipse class="drop" cx="735" cy="215" rx="4" ry="8" fill="#2b9cff"/>
+<ellipse class="drop" cx="765" cy="208" rx="4" ry="8" fill="#2b9cff"/>
+
+<ellipse class="drop" cx="680" cy="235" rx="4" ry="8" fill="#2b9cff"/>
+<ellipse class="drop" cx="720" cy="238" rx="4" ry="8" fill="#2b9cff"/>
+          <g class="condenstio-text" opacity="0">   <rect x="375" y="200" 
+          width="230" height="40" 
+          rx="8" ry="8"
+          fill="white"
+          
+          stroke-width="2"/>
+
+    <!-- Text -->
+    <text x="485" y="225"
+          font-size="15"
+          font-weight="bold"
+          fill="black"
+          text-anchor="middle">
+        Water Vapor ➡️ Water Droplets
+    </text></g>
+
+      </g>
+       <!-- Box -->
+         <g class="cloud-text">
+    <rect x="660" y="200" 
+          width="110" height="40" 
+          rx="8" ry="8"
+          fill="white"
+          
+          stroke-width="2"/>
+
+    <!-- Text -->
+    <text x="715" y="225"
+          font-size="20"
+          font-weight="bold"
+          fill="black"
+          text-anchor="middle">
+        Clouds
+    </text>
+   </g>
+</g>
+
+
+
+    </svg>
+
+    <div class="observation-box">
+    <p id="observationText">
+        Observe what happens during the experiment.
+        Watch carefully and write your learning.
+
+    </p>
+
+</div>
+    </div>
+
+
+
+
+    <!-- CONTROLS -->
+
+    <div class="control-box">
+
+        <h2>
+            Controls
+        </h2>
+
+        <div class="sliders">
+    Temperature: 
+    <input type="range" id="temperature" min="0" max="50" value="30">
+
+
+    Humidity: 
+    <input type="range" id="humidity" min="0" max="100" value="50">
+
+    <br><br>
+</div>
+
+        <button class="start evaporateBtn">
+            Evaporation
+        </button>
+        <button class="pause condensationBtn">
+            Condensation
+        </button>
+
+        <button class="next prec-Btn">
+            Precipitation
+        </button>
+
+        <button class="reset" id="resetBtn">
+            Reset
+        </button>
+
+        
+    </div>
+
+
+
+</div>
+
+
+
+
+
+<!-- OBSERVATION -->
+
+<!-- <div class="observation-box">
+    <p>
+        Observe what happens during the experiment.
+        Watch carefully and write your learning.
+
+    </p>
+
+</div> -->
+
+
+
+
+
+<!-- POPUP -->
+
+<div class="popup" id="popup">
+
+    <div class="popup-content">
+
+        <div class="close-btn"
+             onclick="closePopup()">
+             ×
+        </div>
+
+        <h2>
+            Experiment Procedure
+        </h2>
+
+        <br>
+
+       <ol>
+
+        <li>
+            Adjust the temperature and humidity sliders according to the required atmospheric conditions.
+        </li>
+
+        <li>
+            Click the <b>Evaporation</b> button and observe water changing into vapor due to heating.
+        </li>
+
+        <li>
+            Click the <b>Condensation</b> button and observe water vapor cooling to form clouds.
+        </li>
+
+        <li>
+            Click the <b>Precipitation</b> button and observe rainfall from the clouds.
+        </li>
+
+        <li>
+            Carefully observe each stage of the simulation and record your observations.
+        </li>
+
+        <li>
+            Click the <b>Reset</b> button to perform the experiment again.
+        </li>
+
+    </ol>
+
+
+    </div>
+
+</div>
+<div id="welcomeModal">
+
+    <div class="welcome-card">
+
+        <h1>
+            🌍 Rainfall Formation Simulation
+        </h1>
+
+
+        <p class="welcome-text">
+
+            Have you ever wondered
+            <b>how rain is formed?</b>
+
+            <br><br>
+
+            In this interactive experiment,
+            you will explore the complete
+            :contentReference[oaicite:0]{index=0}.
+
+            <br><br>
+
+            💨 <b>Evaporation</b><br>
+            Sunlight heats rivers, lakes,
+            and oceans, converting water
+            into vapor.
+
+            <br><br>
+
+            ☁️ <b>Condensation</b><br>
+            Water vapor rises, cools,
+            and forms clouds.
+
+            <br><br>
+
+            🌧 <b>Precipitation</b><br>
+            Tiny droplets combine,
+            become heavier,
+            and fall as rainfall.
+
+            <br><br>
+
+            Adjust atmospheric conditions,
+            observe carefully,
+            and discover how rain occurs.
+
+        </p>
+
+
+        <button onclick="startSimulation()">
+
+            Start Experiment 🚀
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="./script/script.js">
+
+
+</script>
+
+</body>
+</html>
